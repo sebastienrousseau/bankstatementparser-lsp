@@ -4,8 +4,8 @@
 `python = ">=3.10,<4.0"`, and the toolchain badge in the README states
 the same floor; `scripts/readme-check.sh` fails CI if the two disagree.
 
-**Tested: CPython 3.10, 3.11, 3.12, 3.13 and 3.14** on Linux, macOS and
-Windows. The CI `Test` job runs that whole matrix on every push and pull
+**Tested: CPython 3.10, 3.11, 3.12, 3.13, 3.14 and 3.15** on Linux,
+macOS and Windows. The CI `Test` job runs that whole matrix on every push and pull
 request, with the 100% line and branch coverage gate on each leg. A
 version not in the matrix is not supported, whatever the constraint
 allows.
