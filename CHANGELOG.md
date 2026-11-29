@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Python 3.15: CI tests CPython 3.15 on Linux, macOS and Windows, and
+  the container image moves to `python:3.15-slim`. This needs
+  `bankstatementparser >= 0.0.37` (pandas 3 and numpy 2.5 on 3.15), so
+  the floor rises to it, and four locked packages move to releases
+  with CPython 3.15 wheels: lxml 6.2.0, pydantic 2.14.4, pydantic-core
+  2.50.5 and PyYAML 6.0.4.
+
 ## [0.0.37] - 2026-11-28
 
 ### Changed
