@@ -5,7 +5,35 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.39] - 2026-12-31
+
+### Added
+
+- A manual page, `bankstatementparser-lsp(1)`. `make man` generates it from the
+  parser of the command line, with `scripts/gen_cli_docs.py`; what the
+  parser does not know (exit status, examples) is in
+  `scripts/man_pages.py`. A test compares the page with `--help`, in both
+  directions.
+- `GNUmakefile`: `make install` and `make uninstall` with `PREFIX` and
+  `DESTDIR` for the launcher and its page, as in pain001. `make man-check`,
+  run in CI, installs into an empty folder and fails when a program has
+  no page or `man` gives a warning.
+- `bankstatementparser-lsp --help` and `--version`: they used to start the
+  server.
+
+### Changed
+
+- With GNU make, `make install` is now the Unix install. For the Python
+  dependencies, use `make dev` or `poetry install`.
+- An unknown option now ends the server with status 2. Before, it
+  ignored its whole command line. `--stdio`, which some editors pass, is
+  accepted.
+- Dependency updates folded from Dependabot (#102 to #105): filelock
+  4.7.0, pygments 2.21.1 and codecov-action 7.2.0. docutils leaves the
+  lock file: no package in it asks for docutils.
+- Diagnostic rules maintained: `missing-tag`, `malformed-balance`,
+  `malformed-statement-line`, and `orphan-information-line`.
+- Four runnable examples verified across the test suite.
 
 ## [0.0.38] - 2026-12-06
 

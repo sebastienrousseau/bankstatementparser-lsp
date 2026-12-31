@@ -77,8 +77,12 @@ Verify the installation:
 
 ```sh
 python -c "import bankstatementparser_lsp; print('bankstatementparser-lsp', bankstatementparser_lsp.__version__)"
-# -> bankstatementparser-lsp 0.0.38
+# -> bankstatementparser-lsp 0.0.39
 ```
+
+From a checkout, `make man` builds the manual page, and
+`make PREFIX=$HOME/.local install` installs it with a launcher, so that
+`man bankstatementparser-lsp` works without a network.
 
 An isolated virtual environment keeps the server's dependencies apart:
 
@@ -206,7 +210,7 @@ The rules live in a pure, importable engine (`diagnostics_for_mt940`, returning 
 
 ## Configuration
 
-The server has no configuration file, command-line options or environment variables: `bankstatementparser-lsp` takes no arguments and always speaks LSP over stdio. Everything you configure lives in the editor: the command, the `mt940` filetype for `.mt940` / `.sta` files, and the root markers. The VS Code scaffold exposes one setting, `bankstatementparser.serverCommand` (default `bankstatementparser-lsp`). Because the command takes no arguments, a shell has nothing to tab-complete.
+The server has no configuration file and no environment variables, and always speaks LSP over stdio. Its only options are `--help`, `--version` and `--stdio`, which changes nothing: some editors pass it. Everything you configure lives in the editor: the command, the `mt940` filetype for `.mt940` / `.sta` files, and the root markers. The VS Code scaffold exposes one setting, `bankstatementparser.serverCommand` (default `bankstatementparser-lsp`).
 
 ---
 
@@ -275,7 +279,7 @@ make check
 
 `make check` runs the local gates: `ruff` and `black`, `mypy --strict`, the complexity baseline (`scripts/check_complexity.py`), Bandit, `pytest` with a 100% line + branch coverage floor, `interrogate` at 100% docstring coverage, and the examples. Other targets: `make fuzz` (Atheris, 60 s, Linux x86_64 with Python 3.12+), `make docs` (the MkDocs manual, `--strict`) and `make demo` (re-renders the GIF above with VHS from `.github/demo.tape`). CI adds the OS by Python matrix, the Docker build, CodeQL, `pip-audit` on the locked requirements and the Docs Lint gates. The suite includes documentation and example regression tests ([`tests/test_docs_accuracy.py`](tests/test_docs_accuracy.py), [`tests/test_regression_docs.py`](tests/test_regression_docs.py), [`tests/test_regression_examples.py`](tests/test_regression_examples.py)) that execute every documented snippet and every `examples/*.py` script.
 
-Current state (v0.0.38): 100% line + branch coverage against a 100% enforced floor, mypy `--strict` clean, interrogate 100% docstring coverage. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers branches, commit signing and sign-off.
+Current state (v0.0.39): 100% line + branch coverage against a 100% enforced floor, mypy `--strict` clean, interrogate 100% docstring coverage. [`CONTRIBUTING.md`](CONTRIBUTING.md) covers branches, commit signing and sign-off.
 
 ---
 

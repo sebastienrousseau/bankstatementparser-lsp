@@ -237,8 +237,25 @@ def test_main_starts_the_server_over_stdio(monkeypatch):
     monkeypatch.setattr(
         server_module.server, "start_io", lambda: calls.append(True)
     )
-    server_module.main()
-    assert calls == [True]
+    server_module.main([])
+    server_module.main(["--stdio"])
+    assert calls == [True, True]
+
+
+@pytest.mark.parametrize(
+    ("option", "status"), [("--help", 0), ("--version", 0), ("-x", 2)]
+)
+def test_these_options_do_not_start_the_server(monkeypatch, option, status):
+    """They answer or complain, and the server does not start."""
+    pytest.importorskip("pygls")
+    from bankstatementparser_lsp import server as server_module
+
+    monkeypatch.setattr(
+        server_module.server, "start_io", lambda: pytest.fail("started")
+    )
+    with pytest.raises(SystemExit) as ended:
+        server_module.main([option])
+    assert ended.value.code == status
 
 
 # ---------------------------------------------------------------------------
