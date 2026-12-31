@@ -3,7 +3,7 @@
 Register `bankstatementparser-lsp` as the server command for MT940 files
 in your editor's LSP client. MT940 files commonly use the `.mt940` or
 `.sta` extension; most editors need a filetype mapping for them. The
-command takes no arguments and speaks LSP over stdin and stdout.
+command needs no arguments and speaks LSP over stdin and stdout.
 
 ## Neovim (built-in `vim.lsp.config`)
 

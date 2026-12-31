@@ -20,10 +20,13 @@ Wraps the pure :mod:`bankstatementparser_lsp.diagnostics` engine in a
 diagnostics as they type. Run it with ``bankstatementparser-lsp``.
 """
 
+from collections.abc import Sequence
+
 from lsprotocol import types as lsp
 from pygls.lsp.server import LanguageServer
 
 from bankstatementparser_lsp import __version__
+from bankstatementparser_lsp._cli import build_parser
 from bankstatementparser_lsp.diagnostics import (
     Diagnostic,
     diagnostics_for_mt940,
@@ -99,8 +102,9 @@ def did_change(
     _publish(ls, params.text_document.uri)
 
 
-def main() -> None:
+def main(argv: Sequence[str] | None = None) -> None:
     """Start the language server over stdio."""
+    build_parser().parse_args(argv)
     server.start_io()
 
 
